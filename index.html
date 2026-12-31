@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b36">
+  <meta name="description" content="A Windows Media Center-inspired living-room entertainment system powered by aeroOS.">
+  <title>aeroOS Media Centre</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main id="app" class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">a</span><div><strong>aeroOS</strong><small>MEDIA CENTRE</small></div></div>
+      <div class="top-status"><span class="status-dot"></span><span id="clock">--:--</span><span class="weather">YOUR LIVING ROOM</span></div>
+    </header>
+    <section class="welcome">
+      <p class="eyebrow">YOUR ENTERTAINMENT. ONE PLACE.</p>
+      <h1 id="welcome-title">Good evening.</h1>
+      <p class="subheading">Settle in. It's all right here.</p>
+    </section>
+    <section class="navigation" aria-label="Main menu">
+      <div class="section-label"><span>EXPLORE</span><span class="hint">USE ← → AND ENTER</span></div>
+      <div class="nav-track" id="nav-track" role="listbox" aria-label="Entertainment categories">
+        <button class="nav-card selected" data-section="movies" role="option" aria-selected="true"><span class="nav-icon">▣</span><span class="nav-name">Movies</span><span class="nav-desc">Your film collection</span></button>
+        <button class="nav-card" data-section="tv" role="option" aria-selected="false"><span class="nav-icon">▤</span><span class="nav-name">TV Shows</span><span class="nav-desc">Series and episodes</span></button>
+        <button class="nav-card" data-section="music" role="option" aria-selected="false"><span class="nav-icon">♫</span><span class="nav-name">Music</span><span class="nav-desc">Albums and playlists</span></button>
+        <button class="nav-card" data-section="games" role="option" aria-selected="false"><span class="nav-icon">✣</span><span class="nav-name">Games</span><span class="nav-desc">Play something</span></button>
+        <button class="nav-card" data-section="pictures" role="option" aria-selected="false"><span class="nav-icon">▧</span><span class="nav-name">Pictures</span><span class="nav-desc">Your memories</span></button>
+        <button class="nav-card" data-section="settings" role="option" aria-selected="false"><span class="nav-icon">⚙</span><span class="nav-name">Settings</span><span class="nav-desc">Make it yours</span></button>
+      </div>
+    </section>
+    <section class="feature-panel" aria-live="polite">
+      <div class="feature-copy"><p class="eyebrow" id="feature-kicker">FEATURED COLLECTION</p><h2 id="feature-title">Movies</h2><p id="feature-description">Your movie night starts here. Browse your library, find a favourite, and make yourself comfortable.</p>
+        <div class="feature-actions"><button class="primary-button" id="open-section">Explore Movies <span>›</span></button><span class="secondary-note">A better way to unwind.</span></div>
+      </div>
+      <div class="feature-art" id="feature-art" aria-hidden="true"><div class="art-orb"></div><div class="art-glow"></div><span class="art-symbol">✦</span><span class="art-caption">aeroOS COLLECTION</span></div>
+    </section>
+    <footer class="footer"><span> a  aeroOS MEDIA CENTRE <i>•</i> PREVIEW BUILD</span><span><kbd>←</kbd><kbd>→</kbd> Navigate <kbd>ENTER</kbd> Select <kbd>ESC</kbd> Back</span></footer>
+  </main>
+  <div class="boot-screen" id="boot-screen" aria-hidden="true"><div class="boot-logo">a</div><div class="boot-name">aeroOS <span>MEDIA CENTRE</span></div><div class="boot-progress"><i></i></div><p>Preparing your living room…</p></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
