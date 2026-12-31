@@ -18,6 +18,6 @@ $("#back").onclick=goBack;function clock(){const d=new Date();$("#clock").textCo
 let mediaPlaying=false;
 const playPauseButton=document.querySelector("#play-pause");
 const playPauseIcon=document.querySelector("#play-pause-icon");
-playPauseButton.addEventListener("click",()=>{mediaPlaying=!mediaPlaying;playPauseIcon.src=mediaPlaying?"assets/images/IMG_0691.png":"assets/images/IMG_0688.png";playPauseButton.setAttribute("aria-label",mediaPlaying?"Pause":"Play");});
+playPauseButton.addEventListener("click",()=>{mediaPlaying=!mediaPlaying;playPauseIcon.src=mediaPlaying?"assets/images/pause.png":"assets/images/play.png";playPauseButton.setAttribute("aria-label",mediaPlaying?"Pause":"Play");});
 document.querySelector("#previous").addEventListener("click",()=>{if(view==="library")selectPoster(posterIndex-1)});
 document.querySelector("#next").addEventListener("click",()=>{if(view==="library")selectPoster(posterIndex+1)});
