@@ -1,0 +1,17 @@
+const items={
+ movies:{title:"Movies",kicker:"FEATURED COLLECTION",description:"Your movie night starts here. Browse your library, find a favourite, and make yourself comfortable.",action:"Explore Movies",symbol:"✦"},
+ tv:{title:"TV Shows",kicker:"THE NEXT EPISODE AWAITS",description:"Keep every series in one place. Pick up where you left off or discover something new to watch.",action:"Explore TV Shows",symbol:"▤"},
+ music:{title:"Music",kicker:"SET THE MOOD",description:"Your albums, artists and playlists, ready for the perfect soundtrack to any moment.",action:"Explore Music",symbol:"♫"},
+ games:{title:"Games",kicker:"PLAYER ONE, READY",description:"From retro favourites to streamed adventures, your games have a home on the big screen.",action:"Explore Games",symbol:"✣"},
+ pictures:{title:"Pictures",kicker:"YOUR MOMENTS, BIG SCREEN",description:"Relive the places, people and little moments worth sharing. Your photo library belongs here.",action:"View Pictures",symbol:"▧"},
+ settings:{title:"Settings",kicker:"MAKE YOURSELF AT HOME",description:"Connect your libraries, pair your remote and controller, and tune your media centre.",action:"Open Settings",symbol:"⚙"}
+};
+const cards=[...document.querySelectorAll(".nav-card")];let selected=0;
+function select(index){selected=(index+cards.length)%cards.length;cards.forEach((card,i)=>{const active=i===selected;card.classList.toggle("selected",active);card.setAttribute("aria-selected",String(active));});const item=items[cards[selected].dataset.section];document.querySelector("#feature-title").textContent=item.title;document.querySelector("#feature-kicker").textContent=item.kicker;document.querySelector("#feature-description").textContent=item.description;document.querySelector("#open-section").innerHTML=item.action+" <span>›</span>";document.querySelector("#feature-art .art-symbol").textContent=item.symbol;}
+function openSelected(){const key=cards[selected].dataset.section;document.dispatchEvent(new CustomEvent("aeroos:open-section",{detail:{section:key}}));const item=items[key];document.querySelector("#feature-description").textContent=item.description+" Your library integration will be configured in a future milestone.";document.querySelector("#feature-kicker").textContent="COMING IN A FUTURE MILESTONE";}
+cards.forEach((card,i)=>{card.addEventListener("click",()=>select(i));card.addEventListener("dblclick",openSelected);});
+document.querySelector("#open-section").addEventListener("click",openSelected);
+document.addEventListener("keydown",event=>{if(["ArrowRight","ArrowDown"].includes(event.key)){event.preventDefault();select(selected+1);}else if(["ArrowLeft","ArrowUp"].includes(event.key)){event.preventDefault();select(selected-1);}else if(event.key==="Enter"){openSelected();}else if(event.key==="Escape"){select(0);}});
+function updateClock(){const now=new Date();document.querySelector("#clock").textContent=now.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});const h=now.getHours();document.querySelector("#welcome-title").textContent=h<12?"Good morning.":h<18?"Good afternoon.":"Good evening.";}
+updateClock();setInterval(updateClock,30000);
+window.addEventListener("load",()=>setTimeout(()=>document.querySelector("#boot-screen").classList.add("done"),1450));
